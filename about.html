@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About | Sylvia's Portfolio</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Intel One Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+</head>
+
+<body class="about-page">
+
+  <div class="about-bg"></div>
+  <div class="about-overlay"></div>
+
+  <main class="about-wrapper">
+
+    <section class="about-text-area">
+
+      <p class="about-kicker typing-line" data-text="IML300 Portfolio"></p>
+
+      <h1 class="about-title typing-line" data-text="About"></h1>
+
+      <div class="about-content">
+
+        <p class="typing-line" data-text="This website is a portfolio for my IML300 web coding class. It collects my p5.js exercises, interactive projects, and experimental coding works from the semester."></p>
+
+        <p class="typing-line" data-text="I am interested in the relationship between image, interface, emotion, and interaction. Through HTML, CSS, JavaScript, and p5.js, I used code as a way to build small digital experiences rather than only functional webpages."></p>
+
+        <p class="typing-line" data-text="The structure of this portfolio is designed as an archive of fragments. The kaleidoscope homepage reflects repetition, reflection, movement, and visual transformation. Each section opens into a different part of my creative coding process."></p>
+
+      </div>
+
+      <div class="about-meta">
+        <div>
+          <span class="typing-line" data-text="Course"></span>
+          <p class="typing-line" data-text="IML300 Web Coding"></p>
+        </div>
+
+        <div>
+          <span class="typing-line" data-text="Tools"></span>
+          <p class="typing-line" data-text="HTML / CSS / JavaScript / p5.js"></p>
+        </div>
+
+        <div>
+          <span class="typing-line" data-text="Focus"></span>
+          <p class="typing-line" data-text="Interaction / Interface / Experiment"></p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <a class="back-link" href="archive.html">Back</a>
+
+  <script>
+    const typingElements = document.querySelectorAll(".typing-line");
+
+    let elementIndex = 0;
+
+    function typeElement(element, callback) {
+      const text = element.getAttribute("data-text");
+      let charIndex = 0;
+
+      element.textContent = "";
+      element.classList.add("is-typing");
+
+      function typeChar() {
+        if (charIndex < text.length) {
+          element.textContent += text.charAt(charIndex);
+          charIndex++;
+
+          let speed = 18;
+
+          if (element.classList.contains("about-title")) {
+            speed = 70;
+          }
+
+          if (element.classList.contains("about-kicker")) {
+            speed = 35;
+          }
+
+          setTimeout(typeChar, speed);
+        } else {
+          element.classList.remove("is-typing");
+          element.classList.add("typed");
+
+          setTimeout(callback, 180);
+        }
+      }
+
+      typeChar();
+    }
+
+    function startTypingSequence() {
+      if (elementIndex < typingElements.length) {
+        typeElement(typingElements[elementIndex], () => {
+          elementIndex++;
+          startTypingSequence();
+        });
+      }
+    }
+
+    window.addEventListener("load", startTypingSequence);
+  </script>
+
+</body>
+</html>
